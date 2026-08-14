@@ -20,7 +20,7 @@
     let diff = NAV_TARGET - now;
 
     if (diff <= 0) {
-      if (!celebrated && now.getDate() === 15 && now.getMonth() === 7) {
+      if (!celebrated) {
         celebrated = true;
         party();
       }
@@ -414,6 +414,25 @@
 
   let audio = null;
   let songIndex = 0;
+  let audioUnlocked = false;
+
+  const unlockAudio = () => {
+    if (audioUnlocked) return;
+    audioUnlocked = true;
+    if (!audio) {
+      audio = new Audio(SONGS[0]);
+      audio.preload = 'auto';
+    }
+    audio.volume = 0;
+    audio.muted = true;
+    audio.play()
+      .then(() => { audio.pause(); audio.currentTime = 0; })
+      .catch(() => { audioUnlocked = false; });
+  };
+
+  ['pointerdown', 'touchstart', 'keydown', 'wheel'].forEach((ev) =>
+    document.addEventListener(ev, unlockAudio, { passive: true })
+  );
 
   const playNextSong = () => {
     if (!SONGS.length) return;

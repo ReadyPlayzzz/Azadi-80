@@ -7,6 +7,7 @@
   --navy: #070d1f;
   --navy-2: #0b1226;
   --ink: #0a0f22;
+  --navy-chakra: #000080;
   --gold: #d9b45b;
   --glass: rgba(255, 255, 255, 0.04);
   --glass-border: rgba(255, 255, 255, 0.09);
@@ -454,6 +455,35 @@ main, header, footer { position: relative; z-index: 1; }
   color: var(--muted);
 }
 
+.countdown-hint {
+  max-width: 720px;
+  margin: 34px auto 0;
+  padding: 12px 22px;
+  text-align: center;
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  color: var(--gold);
+  background: var(--glass);
+  border: 1px dashed rgba(217, 180, 91, 0.45);
+  border-radius: 999px;
+  animation: hint-glow 2.4s ease-in-out infinite;
+}
+
+.countdown-hint .hint-sub {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  color: var(--muted);
+}
+
+@keyframes hint-glow {
+  0%, 100% { box-shadow: 0 0 0 rgba(217, 180, 91, 0); }
+  50%      { box-shadow: 0 0 26px rgba(217, 180, 91, 0.35); }
+}
+
 /* ---------- Timeline ---------- */
 
 .timeline {
@@ -660,10 +690,54 @@ main, header, footer { position: relative; z-index: 1; }
   box-shadow: 0 14px 40px rgba(0, 0, 0, 0.4);
 }
 
-.band { flex: 1; }
+.band { flex: 1; position: relative; }
 .band-saffron { background: linear-gradient(180deg, #ffb257, var(--saffron)); }
 .band-white   { background: linear-gradient(180deg, #ffffff, #e4e6ee); }
 .band-green   { background: linear-gradient(180deg, #1aa413, var(--green-deep)); }
+
+.chakra {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 64px;
+  height: 64px;
+  transform: translate(-50%, -50%);
+  animation: chakra-spin 20s linear infinite;
+}
+
+.chakra-ring {
+  position: absolute;
+  inset: 0;
+  border: 3px solid var(--navy-chakra);
+  border-radius: 50%;
+}
+
+.chakra-hub {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  transform: translate(-50%, -50%);
+  background: var(--navy-chakra);
+  border-radius: 50%;
+}
+
+.spoke {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 2px;
+  height: 24px;
+  transform: translateX(-50%) rotate(calc(var(--i) * 15deg));
+  transform-origin: center bottom;
+  background: var(--navy-chakra);
+}
+
+@keyframes chakra-spin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to   { transform: translate(-50%, -50%) rotate(360deg); }
+}
 
 .legacy-text {
   max-width: 720px;
@@ -735,6 +809,23 @@ main, header, footer { position: relative; z-index: 1; }
 }
 
 .credits a:hover { color: var(--saffron); }
+
+.copyright {
+  margin-top: 14px;
+  color: var(--muted);
+}
+
+.built-by {
+  margin-top: 6px;
+  color: var(--gold);
+  letter-spacing: 0.5px;
+  text-transform: none;
+}
+
+.built-by strong {
+  color: var(--saffron);
+  font-weight: 600;
+}
 
 /* ---------- Celebration ---------- */
 
