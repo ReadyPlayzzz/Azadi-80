@@ -1,8 +1,4 @@
 (() => {
-  const daysEl = document.getElementById('days');
-  const hoursEl = document.getElementById('hours');
-  const minutesEl = document.getElementById('minutes');
-  const secondsEl = document.getElementById('seconds');
   const celebrate = document.getElementById('celebrate');
   const celebrateClose = document.getElementById('celebrate-close');
 
@@ -10,37 +6,6 @@
     'songs/desh-bhakti-song-15-august-hard-bass-mix.mp3',
     'songs/mera-mulk-mera-desh-mera-ye-watan---viral-remix--15th-august-remix.mp3',
   ];
-
-  const pad = (n) => String(n).padStart(2, '0');
-
-  let celebrated = false;
-  const NAV_TARGET = new Date(new Date().getFullYear(), 7, 15, 0, 0, 0);
-
-  const tick = () => {
-    const now = new Date();
-    let diff = NAV_TARGET - now;
-
-    if (diff <= 0) {
-      if (!celebrated) {
-        celebrated = true;
-        party();
-      }
-      diff = 0;
-    }
-
-    const d = Math.floor(diff / 86400000);
-    const h = Math.floor((diff % 86400000) / 3600000);
-    const m = Math.floor((diff % 3600000) / 60000);
-    const s = Math.floor((diff % 60000) / 1000);
-
-    daysEl.textContent = pad(d);
-    hoursEl.textContent = pad(h);
-    minutesEl.textContent = pad(m);
-    secondsEl.textContent = pad(s);
-  };
-
-  tick();
-  setInterval(tick, 1000);
 
   const drawChakra = (ctx, cx, cy, R) => {
     const navy = '#0d1735';
@@ -435,14 +400,23 @@
     document.addEventListener(ev, unlockAudio, { passive: true })
   );
 
-  const playSongs = () => {
+  const playNextSong = () => {
     if (!SONGS.length) return;
-    songIndex = Math.floor(Math.random() * SONGS.length);
     if (audio) { audio.pause(); audio.src = ''; }
     audio = new Audio(SONGS[songIndex]);
     audio.preload = 'auto';
     audio.volume = 1;
+    audio.addEventListener('ended', () => {
+      songIndex = (songIndex + 1) % SONGS.length;
+      playNextSong();
+    });
     audio.play().catch(() => {});
+  };
+
+  const playSongs = () => {
+    if (!SONGS.length) return;
+    songIndex = Math.floor(Math.random() * SONGS.length);
+    playNextSong();
   };
 
   const stopSongs = () => {
@@ -478,5 +452,9 @@
     if (confettiRaf) cancelAnimationFrame(confettiRaf);
     cctx.clearRect(0, 0, ccv.width, ccv.height);
     stopSongs();
+  });
+
+  window.addEventListener('load', () => {
+    setTimeout(party, 500);
   });
 })();
