@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>15 August — Indian Independence Day</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="stars"></canvas>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="#hero" class="brand">
+        <span class="brand-dot saffron"></span>
+        <span class="brand-dot white"></span>
+        <span class="brand-dot green"></span>
+        <span class="brand-text">15 AUGUST</span>
+      </a>
+      <nav class="links">
+        <a href="#hero">Home</a>
+        <a href="#countdown">Countdown</a>
+        <a href="#timeline">Timeline</a>
+        <a href="#quotes">Quotes</a>
+        <a href="#heroes">Heroes</a>
+        <a href="#legacy">Legacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero" class="hero">
+      <div class="chakra-wrap" aria-hidden="true">
+        <svg class="chakra" viewBox="0 0 200 200">
+          <circle cx="100" cy="100" r="94" fill="none" stroke="currentColor" stroke-width="2.5" />
+          <circle cx="100" cy="100" r="86" fill="none" stroke="currentColor" stroke-width="0.8" stroke-dasharray="1 3" />
+          <g id="spokes"></g>
+        </svg>
+      </div>
+
+      <div class="hero-text">
+        <p class="eyebrow">Celebrating 80 years of freedom</p>
+        <h1 class="title">
+          <span class="line saffron">Independence</span>
+          <span class="line white">Day of India</span>
+          <span class="line green">1947 — Forever</span>
+        </h1>
+        <p class="subtitle">
+          On the 15th of August, a sleeping giant awoke — and a nation was born,
+          not of conquest, but of courage, sacrifice and an unshakable dream of freedom.
+        </p>
+        <div class="cta-row">
+          <a href="#timeline" class="btn btn-primary">Journey to Freedom</a>
+          <a href="#countdown" class="btn btn-ghost">Until Midnight</a>
+        </div>
+      </div>
+
+      <div class="scroll-hint">
+        <span class="mouse"></span>
+      </div>
+    </section>
+
+    <section id="countdown" class="section">
+      <div class="section-head">
+        <p class="eyebrow">August 15 · 12:00 AM</p>
+        <h2 class="section-title">Until the Dawn of Freedom</h2>
+      </div>
+      <div class="counters" id="counters">
+        <div class="counter">
+          <span class="num" id="days">00</span>
+          <span class="label">Days</span>
+        </div>
+        <div class="counter">
+          <span class="num" id="hours">00</span>
+          <span class="label">Hours</span>
+        </div>
+        <div class="counter">
+          <span class="num" id="minutes">00</span>
+          <span class="label">Minutes</span>
+        </div>
+        <div class="counter">
+          <span class="num" id="seconds">00</span>
+          <span class="label">Seconds</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="timeline" class="section">
+      <div class="section-head">
+        <p class="eyebrow">1857 — 1947</p>
+        <h2 class="section-title">The Road to Swaraj</h2>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-year">1857</div>
+          <div class="tl-body">
+            <h3>The First War of Independence</h3>
+            <p>The sepoy mutiny ignites a nationwide uprising, the first great cry against colonial rule.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">1885</div>
+          <div class="tl-body">
+            <h3>The Indian National Congress</h3>
+            <p>A gathering of voices grows into the movement that would one day shake an empire.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">1919</div>
+          <div class="tl-body">
+            <h3>Jallianwala Bagh</h3>
+            <p>A massacre that hardened a nation's resolve and reshaped the struggle forever.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">1920</div>
+          <div class="tl-body">
+            <h3>Non-Cooperation</h3>
+            <p>Gandhiji's satyagraha asks every Indian to refuse, resist and reclaim their dignity.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">1930</div>
+          <div class="tl-body">
+            <h3>Dandi March</h3>
+            <p>Salt, the most ordinary of things, becomes the most extraordinary symbol of defiance.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">1942</div>
+          <div class="tl-body">
+            <h3>Quit India</h3>
+            <p>"Do or die." The final, uncompromising demand for the British to leave India.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">1947</div>
+          <div class="tl-body">
+            <h3>Freedom at Midnight</h3>
+            <p>At the stroke of midnight, a nation awakens to life and freedom.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="quotes" class="section">
+      <div class="section-head">
+        <p class="eyebrow">Words that moved a nation</p>
+        <h2 class="section-title">Echoes of the Brave</h2>
+      </div>
+      <div class="quote-grid">
+        <figure class="quote-card">
+          <blockquote>"At the stroke of the midnight hour, when the world sleeps, India will awake to life and freedom."</blockquote>
+          <figcaption>— Jawaharlal Nehru</figcaption>
+        </figure>
+        <figure class="quote-card">
+          <blockquote>"Freedom is never dear at any price. It is the breath of life. What would a man not pay for living?"</blockquote>
+          <figcaption>— Mahatma Gandhi</figcaption>
+        </figure>
+        <figure class="quote-card">
+          <blockquote>"We are Indians, firstly and lastly."</blockquote>
+          <figcaption>— B. R. Ambedkar</figcaption>
+        </figure>
+        <figure class="quote-card">
+          <blockquote>"Swaraj is my birthright, and I shall have it."</blockquote>
+          <figcaption>— Bal Gangadhar Tilak</figcaption>
+        </figure>
+        <figure class="quote-card">
+          <blockquote>"Sarfaroshi ki tamanna ab hamare dil mein hai."</blockquote>
+          <figcaption>— Ram Prasad Bismil</figcaption>
+        </figure>
+        <figure class="quote-card">
+          <blockquote>"A country's greatness lies in its undying ideal of love and freedom that down the ages has been its source."</blockquote>
+          <figcaption>— Subhas Chandra Bose</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="heroes" class="section">
+      <div class="section-head">
+        <p class="eyebrow">The makers of freedom</p>
+        <h2 class="section-title">Our Heroes</h2>
+      </div>
+      <div class="heroes-grid">
+        <figure class="hero-card">
+          <div class="hero-img"><img src="images/gandhi.jpg" alt="Mahatma Gandhi" loading="lazy" /></div>
+          <figcaption>
+            <h3>Mahatma Gandhi</h3>
+            <p>Father of the Nation</p>
+          </figcaption>
+        </figure>
+        <figure class="hero-card">
+          <div class="hero-img"><img src="images/bose.jpg" alt="Subhas Chandra Bose" loading="lazy" /></div>
+          <figcaption>
+            <h3>Subhas Chandra Bose</h3>
+            <p>Netaji · Give me blood, and I shall give you freedom</p>
+          </figcaption>
+        </figure>
+        <figure class="hero-card">
+          <div class="hero-img"><img src="images/bhagat.jpg" alt="Bhagat Singh" loading="lazy" /></div>
+          <figcaption>
+            <h3>Bhagat Singh</h3>
+            <p>Shaheed-e-Azam · Inquilab Zindabad</p>
+          </figcaption>
+        </figure>
+        <figure class="hero-card">
+          <div class="hero-img"><img src="images/patel.jpg" alt="Sardar Vallabhbhai Patel" loading="lazy" /></div>
+          <figcaption>
+            <h3>Sardar Vallabhbhai Patel</h3>
+            <p>Iron Man of India · Unifier of the nation</p>
+          </figcaption>
+        </figure>
+        <figure class="hero-card">
+          <div class="hero-img"><img src="images/nehru.jpg" alt="Jawaharlal Nehru" loading="lazy" /></div>
+          <figcaption>
+            <h3>Jawaharlal Nehru</h3>
+            <p>Chacha Nehru · Architect of modern India</p>
+          </figcaption>
+        </figure>
+        <figure class="hero-card">
+          <div class="hero-img"><img src="images/tilak.jpg" alt="Bal Gangadhar Tilak" loading="lazy" /></div>
+          <figcaption>
+            <h3>Bal Gangadhar Tilak</h3>
+            <p>Lokmanya · Swaraj is my birthright</p>
+          </figcaption>
+        </figure>
+        <figure class="hero-card">
+          <div class="hero-img"><img src="images/bismil.jpg" alt="Ram Prasad Bismil" loading="lazy" /></div>
+          <figcaption>
+            <h3>Ram Prasad Bismil</h3>
+            <p>Revolutionary Poet · Sarfaroshi ki tamanna</p>
+          </figcaption>
+        </figure>
+        <figure class="hero-card">
+          <div class="hero-img"><img src="images/lajpat.jpg" alt="Lala Lajpat Rai" loading="lazy" /></div>
+          <figcaption>
+            <h3>Lala Lajpat Rai</h3>
+            <p>Punjab Kesari · Lion of Punjab</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="legacy" class="section">
+      <div class="section-head">
+        <p class="eyebrow">August 15, 1947</p>
+        <h2 class="section-title">The Legacy We Carry</h2>
+      </div>
+      <div class="tricolor-banner" aria-hidden="true">
+        <span class="band band-saffron"></span>
+        <span class="band band-white"></span>
+        <span class="band band-green"></span>
+      </div>
+      <p class="legacy-text">
+        Freedom was not given — it was earned with the blood of the brave and the faith of millions.
+        Today, that gift lives in every vote we cast, every song we sing, every dream we dare to chase.
+        This August 15, honour those who dreamed of a free India — by becoming the promise they dreamed of.
+      </p>
+      <p class="legacy-note">Jai Hind 🇮🇳</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Crafted with pride for the 80th Independence Day · August 15, 2026</p>
+    <p class="credits">
+      Made with <span class="heart">♥</span> by <strong>Readt_Playzzz</strong> ·
+      <a href="https://www.instagram.com/readylol123/" target="_blank" rel="noopener">Follow me on Instagram</a>
+    </p>
+  </footer>
+
+  <div class="celebrate" id="celebrate" hidden>
+    <div class="celebrate-chakra" aria-hidden="true">&#10024;</div>
+    <h2 class="celebrate-title">HAPPY INDEPENDENCE DAY!</h2>
+    <p class="celebrate-sub">Jai Hind · Vande Mataram</p>
+    <button class="btn btn-primary" id="celebrate-close">Celebrate Again</button>
+  </div>
+  <canvas id="confetti"></canvas>
+
+  <script src="script.js"></script>
+</body>
+</html>
