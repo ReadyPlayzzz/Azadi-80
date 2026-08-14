@@ -8,6 +8,7 @@
 
   const SONGS = [
     'songs/desh-bhakti-song-15-august-hard-bass-mix.mp3',
+    'songs/mera-mulk-mera-desh-mera-ye-watan---viral-remix--15th-august-remix.mp3',
   ];
 
   const pad = (n) => String(n).padStart(2, '0');
@@ -434,20 +435,14 @@
     document.addEventListener(ev, unlockAudio, { passive: true })
   );
 
-  const playNextSong = () => {
+  const playSongs = () => {
     if (!SONGS.length) return;
+    songIndex = Math.floor(Math.random() * SONGS.length);
     if (audio) { audio.pause(); audio.src = ''; }
     audio = new Audio(SONGS[songIndex]);
-    audio.addEventListener('ended', () => {
-      songIndex = (songIndex + 1) % SONGS.length;
-      playNextSong();
-    });
+    audio.preload = 'auto';
+    audio.volume = 1;
     audio.play().catch(() => {});
-  };
-
-  const playSongs = () => {
-    songIndex = 0;
-    playNextSong();
   };
 
   const stopSongs = () => {
