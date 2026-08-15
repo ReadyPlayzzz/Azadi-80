@@ -26,6 +26,7 @@
         <a href="#quotes">Quotes</a>
         <a href="#heroes">Heroes</a>
         <a href="#legacy">Legacy</a>
+        <a href="#music">Music</a>
       </nav>
     </div>
   </header>
@@ -55,6 +56,36 @@
 
       <div class="scroll-hint">
         <span class="mouse"></span>
+      </div>
+    </section>
+
+    <section id="music" class="section">
+      <div class="section-head">
+        <p class="eyebrow">The soundtrack of freedom</p>
+        <h2 class="section-title">Music</h2>
+      </div>
+      <div class="music-card">
+        <div class="music-card-head">
+          <div class="player-eq" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="music-now">
+            <span class="music-title" id="music-title">Azadi Anthem</span>
+            <span class="music-status" id="music-status">Tap play to begin</span>
+          </div>
+        </div>
+        <div class="music-controls">
+          <button class="music-btn" id="music-prev" aria-label="Previous song">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2v12H6zM20 6.36v11.28c0 .68-.74 1.1-1.32.75l-8.6-5.64a.87.87 0 0 1 0-1.5l8.6-5.64c.58-.35 1.32.07 1.32.75Z"/></svg>
+          </button>
+          <button class="player-toggle music-big" id="music-toggle" aria-label="Play or pause music">
+            <svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.9l11-6.86a1.05 1.05 0 0 0 0-1.8l-11-6.86A1.05 1.05 0 0 0 8 5.14Z"/></svg>
+            <svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+          </button>
+          <button class="music-btn" id="music-next" aria-label="Next song">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 6h2v12h-2zM4 6.36v11.28c0 .68.74 1.1 1.32.75l8.6-5.64a.87.87 0 0 0 0-1.5L5.32 5.61C4.74 5.26 4 5.68 4 6.36Z"/></svg>
+          </button>
+        </div>
+        <button class="btn btn-ghost" id="music-playlist-open">Open Playlist</button>
+        <p class="music-hint">Paste any YouTube link into the playlist to add it to the mix.</p>
       </div>
     </section>
 
@@ -282,6 +313,7 @@
         This August 15, honour those who dreamed — and those who still do.
       </p>
     </section>
+
   </main>
 
   <footer class="footer">
@@ -301,6 +333,43 @@
     <button class="btn btn-primary" id="celebrate-close">Let's Celebrate 🎉</button>
   </div>
   <canvas id="confetti"></canvas>
+
+  <div id="yt-host" aria-hidden="true" tabindex="-1"></div>
+
+  <div class="player" id="player" role="region" aria-label="Music player">
+    <button class="player-toggle" id="player-toggle" aria-label="Play or pause music">
+      <svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.9l11-6.86a1.05 1.05 0 0 0 0-1.8l-11-6.86A1.05 1.05 0 0 0 8 5.14Z"/></svg>
+      <svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+    </button>
+    <div class="player-eq" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="player-info">
+      <span class="player-title" id="player-title">Azadi Anthem</span>
+      <span class="player-now" id="player-now">Tap play to begin</span>
+    </div>
+    <button class="player-btn" id="player-prev" aria-label="Previous song">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2v12H6zM20 6.36v11.28c0 .68-.74 1.1-1.32.75l-8.6-5.64a.87.87 0 0 1 0-1.5l8.6-5.64c.58-.35 1.32.07 1.32.75Z"/></svg>
+    </button>
+    <button class="player-btn" id="player-next" aria-label="Next song">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 6h2v12h-2zM4 6.36v11.28c0 .68.74 1.1 1.32.75l8.6-5.64a.87.87 0 0 0 0-1.5L5.32 5.61C4.74 5.26 4 5.68 4 6.36Z"/></svg>
+    </button>
+    <button class="player-btn player-list-btn" id="player-list-toggle" aria-label="Open playlist">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v2H4zM4 11h16v2H4zM4 16h10v2H4z"/><circle cx="18" cy="17" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+    </button>
+  </div>
+
+  <div class="playlist-backdrop" id="playlist-backdrop"></div>
+  <aside class="playlist" id="playlist" aria-label="Playlist">
+    <div class="playlist-head">
+      <h3>Playlist</h3>
+      <button class="playlist-close" id="playlist-close" aria-label="Close playlist">&#10005;</button>
+    </div>
+    <form class="playlist-add" id="playlist-add">
+      <input id="playlist-url" type="text" placeholder="Paste a YouTube link…" autocomplete="off" spellcheck="false" />
+      <button type="submit" class="playlist-add-btn">Add</button>
+    </form>
+    <ul class="playlist-list" id="playlist-list"></ul>
+    <p class="playlist-hint">Add any YouTube link to grow your playlist. It's saved in your browser and plays right after the anthems.</p>
+  </aside>
 
   <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
   <script src="script.js"></script>
